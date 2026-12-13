@@ -26,7 +26,7 @@ void show_commands(char* app_name) {
     fossil_io_printf("{cyan}  --version   Display app current version.{reset}\n");
     fossil_io_printf("{cyan}  --name      Display app name.{reset}\n");
     fossil_io_printf("{cyan}  --verbose   Enable verbose output for all commands.{reset}\n");
-    fossil_io_printf("{cyan}  --color     Enable color for all output. ("enable",disable,auto){reset}\n");
+    fossil_io_printf("{cyan}  --color     Enable color for all output. ('enable',disable,auto){reset}\n");
     fossil_io_printf("{cyan}  --clear     Clear terminal or console output.{reset}\n");
     exit(FOSSIL_IO_SUCCESS);
 }
