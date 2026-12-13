@@ -17,15 +17,17 @@
 
 int FOSSIL_IO_VERBOSE = false; // Verbose output flag
 
+// primary command handlers
+
 void show_commands(char* app_name) {
     fossil_io_printf("{blue}Usage: {cyan}%s{blue} <options>{reset}\n", app_name);
     fossil_io_printf("{blue}Options:{reset}\n");
-    fossil_io_printf("{cyan}  --help           Display help information for the Shark tool.{reset}\n");
-    fossil_io_printf("{cyan}  --version        Display the current version of the Shark tool.{reset}\n");
-    fossil_io_printf("{cyan}  --name           Display app name.{reset}\n");
-    fossil_io_printf("{cyan}  --verbose        Enable verbose output for all commands.{reset}\n");
-    fossil_io_printf("{cyan}  --color          Set color output mode: {yellow}enable{cyan}, {yellow}disable{cyan}, or {yellow}auto{cyan}.{reset}\n");
-    fossil_io_printf("{cyan}  --clear          Clear terminal or console output.{reset}\n");
+    fossil_io_printf("{cyan}  --help      Display app help message.{reset}\n");
+    fossil_io_printf("{cyan}  --version   Display app current version.{reset}\n");
+    fossil_io_printf("{cyan}  --name      Display app name.{reset}\n");
+    fossil_io_printf("{cyan}  --verbose   Enable verbose output for all commands.{reset}\n");
+    fossil_io_printf("{cyan}  --color     Enable color for all output. ("enable",disable,auto){reset}\n");
+    fossil_io_printf("{cyan}  --clear     Clear terminal or console output.{reset}\n");
     exit(FOSSIL_IO_SUCCESS);
 }
 
@@ -38,6 +40,8 @@ void show_name(void) {
     fossil_io_printf("{blue}App Name: {cyan}%s{reset}\n", FOSSIL_APP_NAME);
     exit(FOSSIL_IO_SUCCESS);
 }
+
+// main entry point for the application
 
 bool app_entry(int argc, char** argv) {
     // List of valid commands for suggestion

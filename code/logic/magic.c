@@ -201,6 +201,64 @@ static int fossil_it_magic_contains_secret(const char *path)
     return 0;
 }
 
+/* Treat OS and boot locations as protected so callers can veto destructive actions. */
+static int fossil_it_magic_is_protected_system_path(const char *path)
+{
+    if (!cnotnull(path))
+        return 1; /* Fail closed when the target cannot be identified. */
+
+    char normalized[FOSSIL_FILESYS_MAX_PATH];
+    if (fossil_io_filesys_abspath(path, normalized, sizeof(normalized)) != 0)
+        return 1; /* An unresolved target must not be considered safe. */
+
+    for (size_t i = 0; normalized[i]; ++i)
+    {
+        if (normalized[i] == '\\')
+            normalized[i] = '/';
+        normalized[i] = (char)tolower((unsigned char)normalized[i]);
+    }
+
+    static const char *protected_prefixes[] = {
+        "/boot", "/etc", "/bin", "/sbin", "/lib", "/lib32", "/lib64",
+        "/usr", "/var", "/root", "/dev", "/proc", "/sys", "/run",
+        "/system", "/library", "/private/etc", "/private/var", "/opt",
+        "/efi", "/system volume information"};
+    for (size_t i = 0; i < sizeof(protected_prefixes) / sizeof(protected_prefixes[0]); ++i)
+    {
+        size_t length = strlen(protected_prefixes[i]);
+        if (strncmp(normalized, protected_prefixes[i], length) == 0 &&
+            (normalized[length] == '\0' || normalized[length] == '/'))
+            return 1;
+    }
+
+    /* Protect standard Windows installations on any drive letter. */
+    if (isalpha((unsigned char)normalized[0]) && normalized[1] == ':' && normalized[2] == '/')
+    {
+        const char *windows_path = normalized + 3;
+        static const char *windows_prefixes[] = {
+            "windows", "program files", "program files (x86)", "programdata"};
+        for (size_t i = 0; i < sizeof(windows_prefixes) / sizeof(windows_prefixes[0]); ++i)
+        {
+            size_t length = strlen(windows_prefixes[i]);
+            if (strncmp(windows_path, windows_prefixes[i], length) == 0 &&
+                (windows_path[length] == '\0' || windows_path[length] == '/'))
+                return 1;
+        }
+    }
+
+    const char *base = strrchr(normalized, '/');
+    base = cnotnull(base) ? base + 1 : normalized;
+    static const char *boot_files[] = {
+        "bootmgr", "bootnxt", "ntldr", "boot.ini", "bcd", "winload.exe",
+        "winload.efi", "ntoskrnl.exe", "hal.dll", "grub.cfg"};
+    for (size_t i = 0; i < sizeof(boot_files) / sizeof(boot_files[0]); ++i)
+    {
+        if (fossil_io_cstring_equals(base, boot_files[i]))
+            return 1;
+    }
+    return 0;
+}
+
 /* ==========================================================================
  * Similarity Utilities
  * ========================================================================== */
@@ -743,6 +801,10 @@ void fossil_it_magic_danger_analyze(
         score += 1;
     if (out->contains_suspicious_files)
         score += 2;
+
+    /* A critical level makes danger reports recommend blocking destructive use. */
+    if (fossil_it_magic_is_protected_system_path(path))
+        score = 8;
 
     if (score >= 8)
         out->level = FOSSIL_TI_DANGER_CRITICAL;
