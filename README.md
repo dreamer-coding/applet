@@ -2,6 +2,21 @@
 
 This project template serves as a starting point for creating classic executable projects that can be published as applications on Docker or even via GitHub. It includes the necessary setup, compilation, installation, and running instructions to get your project up and running quickly.
 
+## **Command Pallet**
+
+| **Flag_name**  | **Description**                                      |
+|--------------|--------------------------------------------------------|
+| `--version`  | Display app current version.                           |
+| `--help`     | Display app help message.                              |
+| `--name`     | Display app name.                                      |
+| `--verbose`  | Enable verbose output for all commands.                |
+| `--color`    | Enable color for all output. (`"enable",disable,auto`) |
+| `--clear`    | Clear terminal or console output.                      |
+
+| **Command**  | **Description**              | **Flag**                |
+|--------------|------------------------------|-------------------------|
+| `...`        | N/A                          | N/A                     |
+
 ## **Prerequisites**
 
 Ensure you have the following installed before starting:
