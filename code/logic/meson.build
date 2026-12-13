@@ -1,4 +1,4 @@
-dir = include_directories('.')
+subdir('fossil')
 
 app_lib = static_library('app-code',
     files('app.c', 'magic.c'),
