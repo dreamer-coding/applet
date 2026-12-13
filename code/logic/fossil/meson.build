@@ -1,4 +1,4 @@
-dir = include_directories('.')
+dir = include_directories('..')
 
 code_deps = [
     dependency('fossil-io'),
