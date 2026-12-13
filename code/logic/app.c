@@ -46,8 +46,8 @@ bool app_entry(int argc, char** argv) {
     };
     const int num_commands = sizeof(valid_commands) / sizeof(valid_commands[0]);
 
-    for (i32 i = 1; i < argc; ++i) {
-        if (argv[i] == cnullptr) continue;
+    for (int32_t i = 1; i < argc; ++i) {
+        if (argv[i] == NULL) continue;
 
         if (fossil_io_cstring_compare(argv[i], "--help") == 0) {
             show_commands(argv[0]);
@@ -59,7 +59,7 @@ bool app_entry(int argc, char** argv) {
             FOSSIL_IO_VERBOSE = true;
             fossil_io_printf("{blue}Verbose mode enabled{reset}\n");
         } else if (fossil_io_cstring_compare(argv[i], "--color") == 0) {
-            if (i + 1 < argc && argv[i + 1] != cnullptr) {
+            if (i + 1 < argc && argv[i + 1] != NULL) {
                 if (fossil_io_cstring_compare(argv[i + 1], "enable") == 0) {
                     FOSSIL_IO_COLOR_ENABLE = true;
                 } else if (fossil_io_cstring_compare(argv[i + 1], "disable") == 0) {
