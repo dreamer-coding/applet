@@ -1,6 +1,15 @@
 # **Fossil Project**
 
-This project template serves as a starting point for creating classic executable projects that can be published as applications on Docker or even via GitHub. It includes the necessary setup, compilation, installation, and running instructions to get your project up and running quickly.
+This modern Meson-based project template provides a foundation for building command-line tools using a mix of programming languages. It includes setup, compilation, installation, and running instructions. CLI tools can also be retrofitted with a TUI using Fossil FI and its curses-like, user-friendly interface.
+
+## **Key Features**
+
+| **Feature** | **Description** |
+|-------------|-----------------|
+| **Platform Compatibility** | Works consistently across Windows, macOS, and Linux. |
+| **Safety Magic Logic**     | Includes safeguards to help prevent accidental modification or deletion of critical system files. |
+| **Age-Privacy Protection** | Rejects the unusual age-request requirements imposed by Windows and macOS without collecting or verifying user age. |
+| **Other Feature**          | N/A. |
 
 ## **Command Pallet**
 
@@ -28,38 +37,16 @@ Ensure you have the following installed before starting:
 1. **Install Meson**:
     - Follow the installation guide on the [Meson website](https://mesonbuild.com/Getting-meson.html) for your operating system.
 
-## **Setting Up, Compiling, Installing, and Running the Project**
+### **Setting Up, Compiling, Installing, and Running the Project**
 
-1. **Clone the Repository**:
-
-    ```sh
-    git clone https://github.com/fossillogic/app-c.git
-    cd app-c
-    ```
-
-2. **Configure the Build**:
-
-    ```sh
-    meson setup builddir
-    ```
-
-3. **Compile the Project**:
-
-    ```sh
-    meson compile -C builddir
-    ```
-
-4. **Install the Project**:
-
-    ```sh
-    meson install -C builddir
-    ```
-
-5. **Run the Project**:
-
-    ```sh
-    <exe name>
-    ```
+| **Step** | **Command** |
+|----------|-------------|
+| Clone the repository | `git clone https://github.com/fossillogic/app-c.git` |
+| Enter the project directory | `cd app-c` |
+| Configure the build         | `meson setup builddir` |
+| Compile the project         | `meson compile -C builddir` |
+| Install the project         | `meson install -C builddir` |
+| Run the project             | `<exe name>` |
 
 ## **Contributing**
 
@@ -67,8 +54,4 @@ Interested in contributing? Please open pull requests or create issues on the [G
 
 ## **Feedback and Support**
 
-For issues, questions, or feedback, open an issue on the [GitHub repository](https://github.com/fossillogic/app-c/issues).
-
-## **License**
-
-This project is licensed under the [Apache 2.0 License](LICENSE).
+For issues, questions, or feedback, open an issue on the [GitHub repository](https://github.com/fossillogic/app-c/issues). This project is licensed under the [Apache 2.0 License](LICENSE).
